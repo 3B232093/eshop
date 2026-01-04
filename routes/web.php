@@ -35,18 +35,20 @@ Route::middleware(['auth'])->group(function () {
         ->name('two-factor.show');
 });
 
-Route::resource('products', ProductController::class)->only([
-    'index', 'show', 'store', 'update','destroy',
-]);
+Route::resource('products', ProductController::class); /* ->only([
+    'index', 'show', 'store', 'update','destroy', 
+]);*/
 
-// （作業要你把每個路由的 URI / HTTP 動詞 / 對應方法寫成註解，寫在這行下面）
-// GET      /products                 -> ProductController@index    (products.index)
-// GET      /products/create          -> ProductController@create   (products.create)
-// POST     /products                 -> ProductController@store    (products.store)
-// GET      /products/{product}       -> ProductController@show     (products.show)
-// GET      /products/{product}/edit  -> ProductController@edit     (products.edit)
-// PUT/PATCH/products/{product}       -> ProductController@update   (products.update)
-// DELETE   /products/{product}       -> ProductController@destroy  (products.destroy)
+/*
+products.index   GET        /products                 顯示所有商品列表（前台：所有商品）
+products.create  GET        /products/create          顯示新增商品表單
+products.store   POST       /products                 儲存新增商品（送出新增表單）
+products.show    GET        /products/{product}       顯示單一商品頁（前台：單一商品）
+products.edit    GET        /products/{product}/edit  顯示編輯商品表單
+products.update  PUT/PATCH  /products/{product}       儲存更新商品（送出編輯表單）
+products.destroy DELETE     /products/{product}       刪除商品
+（與 blog 專案的 admin/... 路由相比：差別主要是多了 admin 前綴，用在管理後台）
+*/
 
 Route::middleware('auth')->group(function () {
     Route::resource('cart_items', CartItemController::class);
