@@ -33,7 +33,7 @@ Route::middleware(['auth'])->group(function () {
 });
 
 Route::resource('products', ProductController::class)->only([
-    'index', 'show', 'store', 'update',
+    'index', 'show', 'store', 'update','destroy',
 ]);
 
 // （作業要你把每個路由的 URI / HTTP 動詞 / 對應方法寫成註解，寫在這行下面）
