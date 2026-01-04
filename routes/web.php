@@ -32,7 +32,9 @@ Route::middleware(['auth'])->group(function () {
         ->name('two-factor.show');
 });
 
-Route::resource('products', ProductController::class);
+Route::resource('products', ProductController::class)->only([
+    'index', 'show', 'store', 'update',
+]);
 
 // （作業要你把每個路由的 URI / HTTP 動詞 / 對應方法寫成註解，寫在這行下面）
 // GET      /products                 -> ProductController@index    (products.index)
