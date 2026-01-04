@@ -35,9 +35,11 @@ Route::middleware(['auth'])->group(function () {
         ->name('two-factor.show');
 });
 
-Route::resource('products', ProductController::class); /* ->only([
+/* 
+Route::resource('products', ProductController::class);  ->only([
     'index', 'show', 'store', 'update','destroy', 
-]);*/
+]);
+*/ 
 
 /*
 products.index   GET        /products                 顯示所有商品列表（前台：所有商品）
@@ -49,6 +51,17 @@ products.update  PUT/PATCH  /products/{product}       儲存更新商品（送�
 products.destroy DELETE     /products/{product}       刪除商品
 （與 blog 專案的 admin/... 路由相比：差別主要是多了 admin 前綴，用在管理後台）
 */
+
+// 7 routes 手寫版（等價於 Route::resource('products', ProductController::class);）
+Route::get('products', [ProductController::class, 'index'])->name('products.index');
+Route::get('products/create', [ProductController::class, 'create'])->name('products.create');
+Route::post('products', [ProductController::class, 'store'])->name('products.store');
+Route::get('products/{product}', [ProductController::class, 'show'])->name('products.show');
+Route::get('products/{product}/edit', [ProductController::class, 'edit'])->name('products.edit');
+Route::match(['put', 'patch'], 'products/{product}', [ProductController::class, 'update'])->name('products.update');
+Route::delete('products/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
+
+
 
 Route::middleware('auth')->group(function () {
     Route::resource('cart_items', CartItemController::class);
