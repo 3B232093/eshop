@@ -13,7 +13,11 @@ class OrderController extends Controller
      */
     public function index()
     {
-        //
+        $orders = auth()->user()->orders; // 或 ->orders()->with('orderItems.product')->get();
+
+        return view('orders.index', [
+            'orders' => $orders,
+        ]);
     }
 
     /**
