@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Http\Requests\StoreOrderRequest;
 use App\Http\Requests\UpdateOrderRequest;
 
+
 class OrderController extends Controller
 {
     /**
@@ -41,7 +42,13 @@ class OrderController extends Controller
      */
     public function show(Order $order)
     {
-        //
+        abort_unless($order->user_id === auth()->id(), 403);
+
+        $order->load('orderItems.product');
+
+        return view('orders.show', [
+            'order' => $order,
+        ]);
     }
 
     /**
