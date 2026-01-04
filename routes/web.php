@@ -5,6 +5,8 @@ use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartItemController;
+use App\Http\Controllers\OrderController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -48,4 +50,8 @@ Route::resource('products', ProductController::class)->only([
 
 Route::middleware('auth')->group(function () {
     Route::resource('cart_items', CartItemController::class);
+});
+
+Route::middleware('auth')->group(function () {
+    Route::resource('orders', OrderController::class);
 });
