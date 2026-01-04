@@ -54,11 +54,15 @@
                             Back
                         </a>
 
-                        {{-- 2-4 會把這顆改成 form Add to cart --}}
-                        <button class="btn btn-outline-dark" type="button" disabled>
-                            <i class="bi-cart-fill me-1"></i>
-                            Add to cart
-                        </button>
+                        <form method="POST" action="{{ route('cart_items.store') }}">
+                            @csrf
+                            <input type="hidden" name="product_id" value="{{ $product->id }}">
+                            <button class="btn btn-outline-dark" type="submit">
+                                <i class="bi-cart-fill me-1"></i>
+                                Add to cart
+                            </button>
+                        </form>
+
                     </div>
                 </div>
             </div>

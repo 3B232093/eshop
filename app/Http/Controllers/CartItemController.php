@@ -31,10 +31,12 @@ class CartItemController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreCartItemRequest $request)
+    public function store(\App\Http\Requests\StoreCartItemRequest $request)
     {
-        //
+        auth()->user()->cartItems()->create($request->all());
+        return back();
     }
+
 
     /**
      * Display the specified resource.

@@ -61,11 +61,20 @@
                             </div>
 
                             <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
-                                <div class="text-center">
-                                    <a class="btn btn-outline-dark mt-auto"
-                                       href="{{ route('products.show', $product) }}">View</a>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a class="btn btn-outline-dark mt-auto"href="{{ route('products.show', $product) }}">View</a>
+
+                                    <form method="POST" action="{{ route('cart_items.store') }}">
+                                        @csrf
+                                        <input type="hidden" name="product_id" value="{{ $product->id }}">
+                                        <button type="submit" class="btn btn-outline-dark mt-auto">
+                                            <i class="bi-cart-fill me-1"></i>
+                                            Add to cart
+                                        </button>
+                                    </form>
                                 </div>
                             </div>
+
                         </div>
                     </div>
                 @endforeach
