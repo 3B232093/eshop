@@ -13,7 +13,11 @@ class CartItemController extends Controller
      */
     public function index()
     {
-        //
+        $cartItems = auth()->user()->cartItems; // 或 ->cartItems()->with('product')->get();
+
+        return view('cart_items.index', [
+            'cartItems' => $cartItems,
+        ]);
     }
 
     /**
