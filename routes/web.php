@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
+use App\Http\Controllers\ProductController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -30,3 +31,14 @@ Route::middleware(['auth'])->group(function () {
         )
         ->name('two-factor.show');
 });
+
+Route::resource('products', ProductController::class);
+
+// （作業要你把每個路由的 URI / HTTP 動詞 / 對應方法寫成註解，寫在這行下面）
+// GET      /products                 -> ProductController@index    (products.index)
+// GET      /products/create          -> ProductController@create   (products.create)
+// POST     /products                 -> ProductController@store    (products.store)
+// GET      /products/{product}       -> ProductController@show     (products.show)
+// GET      /products/{product}/edit  -> ProductController@edit     (products.edit)
+// PUT/PATCH/products/{product}       -> ProductController@update   (products.update)
+// DELETE   /products/{product}       -> ProductController@destroy  (products.destroy)
