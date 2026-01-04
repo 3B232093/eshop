@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CartItemController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -44,3 +45,7 @@ Route::resource('products', ProductController::class)->only([
 // GET      /products/{product}/edit  -> ProductController@edit     (products.edit)
 // PUT/PATCH/products/{product}       -> ProductController@update   (products.update)
 // DELETE   /products/{product}       -> ProductController@destroy  (products.destroy)
+
+Route::middleware('auth')->group(function () {
+    Route::resource('cart_items', CartItemController::class);
+});
